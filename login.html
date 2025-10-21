@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Doctor Clinic Login - Prescription Portal</title>
+
+<style>
+body {
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  height: 100vh;
+  background-image:url("99c25c6029faf453ad50024fd818ac45.jpg");
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  overflow-x: hidden;
+}
+
+.container {
+  background: white;
+  padding: 40px;
+  border-radius: 15px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  text-align: center;
+  width: 350px;
+  transition: transform 0.4s ease-in-out;
+  animation: fadeIn 1.2s ease-in-out;
+}
+
+.container:hover {
+  transform: scale(1.02);
+}
+
+h2 {
+  color: #05668d;
+  margin-bottom: 8px;
+}
+
+p {
+  color: #444;
+  font-size: 14px;
+  margin-bottom: 15px;
+}
+
+input[type="file"], input[type="text"],input[type="tel"],input[type="textarea"] {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  transition: 0.3s ease-in-out;
+}
+
+input[type="text"]:focus {
+  border-color: #02c39a;
+  box-shadow: 0 0 8px rgba(2,195,154,0.4);
+}
+
+button {
+  background-color: #028090;
+  color: white;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  width: 100%;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background-color 0.3s ease;
+}
+
+button:hover {
+  background-color: #05668d;
+}
+
+/* Prescription section styling */
+.prescription-box {
+  margin-top: 25px;
+  background: #ffffff;
+  border: 2px solid #02c39a;
+  border-radius: 15px;
+  padding: 20px;
+  width: 500px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.prescription-box.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.prescription-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 2px solid #02c39a;
+  padding-bottom: 10px;
+  margin-bottom: 15px;
+}
+
+.prescription-header h3 {
+  color: #05668d;
+  margin: 0;
+}
+
+.prescription-content {
+  text-align: left;
+  line-height: 1.6;
+}
+
+.prescription-content p span {
+  color: #028090;
+  font-weight: 600;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Animated medical cross */
+.med-cross {
+  width: 25px;
+  height: 25px;
+  position: relative;
+}
+.med-cross:before, .med-cross:after {
+  content: '';
+  position: absolute;
+  background: #02c39a;
+  border-radius: 4px;
+}
+.med-cross:before {
+  width: 25px;
+  height: 8px;
+  top: 8px;
+  left: 0;
+}
+.med-cross:after {
+  width: 8px;
+  height: 25px;
+  top: 0;
+  left: 8px;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+  <h2>Derma Care</h2>
+  <p>prescription system</p>
+  <form id="loginForm">
+   <input type="file" id="imageUpload" accept="image/*" placeholder="upload the image">
+<input type="text" id="username" placeholder="Enter your name" required>
+<input type="tel" id="phoneNumber" placeholder="Enter your phone number" required>
+<input type="tel" id="sugar" placeholder="Enter your Sugar level">
+
+<input type="tel" id="bp" placeholder="Enter your bp">
+
+<input type="textarea" id="problem" placeholder="Write your problem" required>
+    <button type="submit">Login</button>
+  </form>
+</div>
+
+<!-- Prescription output section -->
+<div id="prescriptionSection" class="prescription-box">
+  <div class="prescription-header">
+    <h3>Prescription</h3>
+    <div class="med-cross"></div>
+  </div>
+  <div class="prescription-content">
+    <p><span>Doctor:</span> <span id="doctorName"></span></p>
+    <p><span>Patient:</span> John Doe</p>
+    <p><span>Diagnosis:</span> Mild Fever, Fatigue</p>
+    <p><span>Prescription:</span> 1 Paracetamol 500mg tablet every 6 hours after meals</p>
+    <p><span>Advice:</span> Drink plenty of fluids, rest well, and follow up in 3 days.</p>
+  </div>
+</div>
+
+<script>
+document.getElementById('loginForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+
+  const username = document.getElementById('username').value;
+  const prescriptionSection = document.getElementById('prescriptionSection');
+  const doctorName = document.getElementById('doctorName');
+
+  doctorName.textContent = 'Dr. ' + username;
+  prescriptionSection.classList.add('show');
+
+  window.scrollTo({
+    top: prescriptionSection.offsetTop,
+    behavior: 'smooth'
+  });
+});
+</script>
+</body>
+</html>
